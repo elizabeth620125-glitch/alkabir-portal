@@ -32,12 +32,12 @@ class _PostAssignmentStaffScreenState extends State<PostAssignmentStaffScreen> {
   }
 
   Future<void> _pickFile() async {
-    final res = await FilePicker.platform.pickFiles(
+    final res = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['pdf', 'zip', 'docx'],
     );
-    if (res != null && res.files.isNotEmpty) {
-      setState(() => _starterFileName = res.files.single.name);
+    if (res.isNotEmpty) {
+      setState(() => _starterFileName = res.single.name);
     }
   }
 

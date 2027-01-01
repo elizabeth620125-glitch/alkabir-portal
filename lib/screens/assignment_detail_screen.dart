@@ -24,12 +24,12 @@ class _AssignmentDetailScreenState extends State<AssignmentDetailScreen> {
   String? _selectedFileName;
 
   Future<void> _pickFile() async {
-    final result = await FilePicker.platform.pickFiles(
+    final result = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['pdf', 'zip', 'docx'],
     );
-    if (result != null && result.files.isNotEmpty) {
-      setState(() => _selectedFileName = result.files.single.name);
+    if (result.isNotEmpty) {
+      setState(() => _selectedFileName = result.single.name);
     }
   }
 
